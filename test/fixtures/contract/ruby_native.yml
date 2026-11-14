@@ -99,3 +99,11 @@ linked_paths:
 
 ruby_native:
   app_id: app_example
+
+navigation:
+  rules:
+    - patterns: ["**/new", "**/edit"]
+      presentation: modal
+    - patterns: ["/chat/*"]
+      presentation: in_place
+      pull_to_refresh: false

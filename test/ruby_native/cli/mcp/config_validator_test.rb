@@ -32,6 +32,54 @@ class ConfigValidatorTest < Minitest::Test
     assert_empty validate(written)
   end
 
+  def test_navigation_rules_pass
+    assert_empty validate(<<~YAML)
+      navigation:
+        rules:
+          - patterns: ["**/new", "**/edit"]
+            presentation: modal
+          - patterns: ["/chat/*"]
+            presentation: in_place
+            pull_to_refresh: false
+    YAML
+  end
+
+  def test_an_empty_rules_list_passes
+    assert_empty validate("navigation:\n  rules: []\n")
+  end
+
+  def test_a_misspelled_presentation_warns
+    offense = validate(<<~YAML).first
+      navigation:
+        rules:
+          - patterns: ["**/new"]
+            presentation: sheet
+    YAML
+
+    assert_equal :warning, offense.severity
+    assert_equal "navigation.rules[0].presentation", offense.key
+    assert_match "modal or in_place", offense.message
+  end
+
+  def test_a_pattern_that_is_not_a_path_glob_warns
+    offense = validate(<<~YAML).first
+      navigation:
+        rules:
+          - patterns: ["new"]
+            presentation: modal
+    YAML
+
+    assert_equal :warning, offense.severity
+    assert_match "isn't a path glob", offense.message
+  end
+
+  def test_rules_that_are_not_a_list_warn_and_fall_back
+    offense = validate("navigation:\n  rules: modal\n").first
+
+    assert_equal :warning, offense.severity
+    assert_match "default rules", offense.message
+  end
+
   def test_a_missing_file_says_how_to_make_one
     offense = in_app { RubyNative::CLI::Mcp::ConfigValidator.run.first }
 

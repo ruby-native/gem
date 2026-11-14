@@ -105,6 +105,24 @@
     "/pair/",
     "/invite/"
   ],
+  "navigation": {
+    "rules": [
+      {
+        "patterns": [
+          "**/new",
+          "**/edit"
+        ],
+        "presentation": "modal"
+      },
+      {
+        "patterns": [
+          "/chat/*"
+        ],
+        "presentation": "in_place",
+        "pull_to_refresh": false
+      }
+    ]
+  },
   "ruby_native": {
     "app_id": "app_example"
   },

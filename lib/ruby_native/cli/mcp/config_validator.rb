@@ -23,7 +23,10 @@ module RubyNative
         # `ios`, the rest of `android`, and `linked_paths` are served as
         # universal-link metadata by the engine; `ruby_native` holds the app_id
         # `deploy` writes.
-        TOP_LEVEL_KEYS = %w[app appearance tabs auth errors analytics ios android linked_paths ruby_native].freeze
+        TOP_LEVEL_KEYS = %w[app appearance tabs auth errors analytics ios android linked_paths ruby_native navigation].freeze
+        NAVIGATION_KEYS = %w[rules].freeze
+        RULE_KEYS = %w[patterns presentation pull_to_refresh].freeze
+        PRESENTATIONS = %w[modal in_place].freeze
         APP_KEYS = %w[name mode entry_path].freeze
         # `android` is the per-platform chrome block, read only by the Android app.
         APPEARANCE_KEYS = %w[tint_color background_color theme landscape navbar splash android modal_dismiss_button].freeze
@@ -104,6 +107,7 @@ module RubyNative
           check_app(config["app"])
           check_appearance(config["appearance"])
           check_tabs(config["tabs"])
+          check_navigation(config["navigation"])
           check_auth(config["auth"])
           check_analytics(config)
           check_linked_paths(config["linked_paths"])
@@ -212,6 +216,51 @@ module RubyNative
           check_boolean(splash["enabled"], "appearance.splash.enabled")
           check_color(splash["spinner_color"], "appearance.splash.spinner_color")
           check_enum(splash["status_bar"], "appearance.splash.status_bar", STATUS_BARS)
+        end
+
+        # Path rules for the native stack. The shells fall back to the defaults
+        # (`**/new` and `**/edit` as modal) on a malformed block instead of
+        # failing the decode, so these are warnings: the rule just doesn't apply.
+        def check_navigation(navigation)
+          return if navigation.nil?
+          return warning("navigation", "`navigation` has to be a mapping, so the app uses the default rules.") unless navigation.is_a?(Hash)
+
+          unknown_keys(navigation, NAVIGATION_KEYS, "navigation")
+          rules = navigation["rules"]
+          return if rules.nil?
+          return warning("navigation.rules", "`navigation.rules` has to be a list, so the app uses the default rules. Write `rules: []` to turn them off.") unless rules.is_a?(Array)
+
+          rules.each_with_index { |rule, index| check_navigation_rule(rule, "navigation.rules[#{index}]") }
+        end
+
+        def check_navigation_rule(rule, key)
+          return warning(key, "`#{key}` has to be a mapping with `patterns`.") unless rule.is_a?(Hash)
+
+          unknown_keys(rule, RULE_KEYS, key)
+          patterns = rule["patterns"]
+          if !patterns.is_a?(Array) || patterns.empty?
+            warning("#{key}.patterns", "`#{key}.patterns` has to be a list of path globs like \"**/new\", or the rule matches nothing.")
+          else
+            patterns.each do |pattern|
+              next if pattern.is_a?(String) && (pattern.start_with?("/") || pattern.start_with?("*"))
+
+              warning("#{key}.patterns", "`#{pattern.inspect}` in `#{key}.patterns` isn't a path glob. Start it with \"/\" or \"**\", like \"/chat/*\" or \"**/new\".")
+            end
+          end
+
+          presentation = rule["presentation"]
+          if presentation && !sentinel?(presentation) && !PRESENTATIONS.include?(presentation.to_s)
+            warning("#{key}.presentation", "`#{key}.presentation` is #{presentation.inspect}. It takes #{PRESENTATIONS.join(" or ")}, so the rule leaves navigation as a push.")
+          end
+
+          pull = rule["pull_to_refresh"]
+          unless pull.nil? || pull == true || pull == false
+            warning("#{key}.pull_to_refresh", "`#{key}.pull_to_refresh` is #{pull.inspect}. It has to be true or false.")
+          end
+
+          if rule.key?("patterns") && !rule.key?("presentation") && !rule.key?("pull_to_refresh")
+            warning(key, "`#{key}` sets neither `presentation` nor `pull_to_refresh`, so it changes nothing.")
+          end
         end
 
         def check_tabs(tabs)
