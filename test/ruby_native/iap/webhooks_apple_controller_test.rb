@@ -70,6 +70,22 @@ class RubyNative::Webhooks::AppleControllerTest < ActionDispatch::IntegrationTes
     assert intent.reload.completed?
   end
 
+  def test_a_refunded_non_consumable_is_a_refunded_purchase
+    intent = RubyNative::IAP::PurchaseIntent.create!(customer_id: "user_42", product_id: "com.example.lifetime")
+
+    StoreKitSigning.with_bundle_id("com.example.app") do
+      @chain.trusted do
+        notify(signed_notification(app_account_token: intent.uuid, notification_type: "REFUND", type: "Non-Consumable"))
+      end
+    end
+
+    assert_response :ok
+    event = @events.sole
+    assert_equal "purchase.refunded", event.type
+    assert event.expired?
+    assert_equal "user_42", event.owner_token
+  end
+
   def test_rejects_a_notification_for_another_bundle_id
     StoreKitSigning.with_bundle_id("com.example.app") do
       @chain.trusted { notify(signed_notification(bundle_id: "com.example.other")) }
@@ -113,7 +129,8 @@ class RubyNative::Webhooks::AppleControllerTest < ActionDispatch::IntegrationTes
   end
 
   def signed_notification(
-    app_account_token: "no-such-intent", bundle_id: "com.example.app", transaction_bundle_id: "com.example.app", x5c: @chain.x5c
+    app_account_token: "no-such-intent", bundle_id: "com.example.app", transaction_bundle_id: "com.example.app", x5c: @chain.x5c,
+    notification_type: "DID_RENEW", type: "Auto-Renewable Subscription"
   )
     transaction = {
       "appAccountToken" => app_account_token,
@@ -122,12 +139,13 @@ class RubyNative::Webhooks::AppleControllerTest < ActionDispatch::IntegrationTes
       "originalTransactionId" => "2000000000000000",
       "transactionId" => "2000000000000001",
       "purchaseDate" => Time.utc(2026, 1, 1).to_i * 1000,
-      "expiresDate" => Time.utc(2027, 1, 1).to_i * 1000
+      "expiresDate" => Time.utc(2027, 1, 1).to_i * 1000,
+      "type" => type
     }
 
     @chain.sign(
       {
-        "notificationType" => "DID_RENEW",
+        "notificationType" => notification_type,
         "notificationUUID" => "notification-uuid",
         "data" => {
           "bundleId" => bundle_id,

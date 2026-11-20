@@ -31,7 +31,15 @@ module RubyNative
       end
 
       def created?
-        type == "subscription.created"
+        type == "subscription.created" || type == "purchase.created"
+      end
+
+      def one_time?
+        type.start_with?("purchase.")
+      end
+
+      def refunded?
+        type == "purchase.refunded"
       end
 
       def canceled?

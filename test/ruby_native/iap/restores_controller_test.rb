@@ -238,6 +238,16 @@ class RubyNative::IAP::RestoresControllerTest < ActionDispatch::IntegrationTest
     assert intent.reload.pending?
   end
 
+  def test_a_restored_non_consumable_is_a_one_time_purchase
+    intent = create_intent(customer_id: "user_42")
+    stub_transaction("jws", intent: intent, type: "Non-Consumable")
+
+    event = capture_event { restore(customer_id: "user_42") }
+
+    assert_equal "purchase.created", event.type
+    assert event.one_time?
+  end
+
   private
 
   # Stands in for an app that has this gem version but has not run the migration.
@@ -260,7 +270,8 @@ class RubyNative::IAP::RestoresControllerTest < ActionDispatch::IntegrationTest
 
   def stub_transaction(
     jws,
-    intent: nil, app_account_token: :from_intent, transaction_id: "t_1", environment: "Production", bundle_id: "com.example.app"
+    intent: nil, app_account_token: :from_intent, transaction_id: "t_1", environment: "Production", bundle_id: "com.example.app",
+    type: "Auto-Renewable Subscription"
   )
     token = (app_account_token == :from_intent) ? intent&.uuid : app_account_token
 
@@ -272,7 +283,8 @@ class RubyNative::IAP::RestoresControllerTest < ActionDispatch::IntegrationTest
       "transactionId" => transaction_id,
       "purchaseDate" => (Time.current.to_f * 1000).to_i,
       "expiresDate" => (1.year.from_now.to_f * 1000).to_i,
-      "environment" => environment
+      "environment" => environment,
+      "type" => type
     }
   end
 

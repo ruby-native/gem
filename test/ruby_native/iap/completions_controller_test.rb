@@ -238,6 +238,22 @@ class RubyNative::IAP::CompletionsControllerTest < ActionDispatch::IntegrationTe
     assert_equal 1, log.scan("Set ios.bundle_id in config/ruby_native.yml").size
   end
 
+  def test_a_non_consumable_completes_as_a_one_time_purchase
+    chain = StoreKitSigning.new
+    intent = create_intent
+    events = capture_events
+    transaction = transaction_for(intent).merge("type" => "Non-Consumable").except("expiresDate")
+
+    chain.trusted { in_production { complete(intent, chain.sign(transaction)) } }
+
+    assert_response :ok
+    event = events.sole
+    assert_equal "purchase.created", event.type
+    assert event.one_time?
+    assert event.active?
+    assert_nil event.expires_date
+  end
+
   private
 
   def with_captured_log

@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+
+- **Sell one-time purchases, like a lifetime unlock, with the same paywall and callback as subscriptions.** Events arrive as `purchase.created` and `purchase.refunded`, and `event.one_time?` tells them apart. The button reads "Purchased!" after a one-time purchase. Needs a new build for the button label.
+
+### Fixed
+
+- **Purchase buttons and prices now work on paywalls reached by an Inertia visit or rendered later by React or Vue.** Before, they only worked after a full page load or a Turbo visit. Needs a new build.
+
 ## [0.21.1] - 2026-11-19
 
 ### Breaking

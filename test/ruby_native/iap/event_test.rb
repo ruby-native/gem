@@ -25,6 +25,24 @@ class RubyNative::IAP::EventTest < Minitest::Test
     refute event.created?
   end
 
+  def test_a_one_time_purchase_is_created_and_one_time
+    event = build_event(type: "purchase.created")
+    assert event.created?
+    assert event.one_time?
+    refute event.refunded?
+  end
+
+  def test_a_one_time_refund_is_refunded
+    event = build_event(type: "purchase.refunded", status: "expired")
+    assert event.refunded?
+    assert event.one_time?
+    assert event.expired?
+  end
+
+  def test_a_subscription_is_not_one_time
+    refute build_event(type: "subscription.created").one_time?
+  end
+
   def test_exposes_all_attributes
     event = build_event(
       owner_token: "user_42",

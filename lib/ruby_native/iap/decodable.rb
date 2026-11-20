@@ -16,6 +16,7 @@ module RubyNative
         :purchase_date,
         :expires_date,
         :offer_type,
+        :product_type,
         :environment
       )
 
@@ -38,6 +39,7 @@ module RubyNative
           purchase_date: parse_timestamp(transaction_info["purchaseDate"]),
           expires_date: parse_timestamp(transaction_info["expiresDate"]),
           offer_type: transaction_info["offerType"],
+          product_type: transaction_info["type"],
           environment: payload["data"]["environment"]&.downcase
         )
       end
@@ -56,6 +58,11 @@ module RubyNative
         Time.at(signed_date / 1000.0)
       rescue RangeError
         raise VerificationError, "signedDate is out of range"
+      end
+
+      # Apple's `type` on a transaction. Anything but an auto-renewing subscription is a one-time purchase.
+      def one_time_product?(product_type)
+        product_type.present? && product_type != "Auto-Renewable Subscription"
       end
 
       def parse_timestamp(milliseconds)

@@ -1,6 +1,8 @@
 module RubyNative
   module IAP
     module Normalizable
+      include Decodable
+
       TYPE_MAPPING = {
         "SUBSCRIBED" => "subscription.created",
         "DID_RENEW" => "subscription.updated",
@@ -18,16 +20,28 @@ module RubyNative
         "REFUND" => "subscription.expired"
       }.freeze
 
+      ONE_TIME_TYPE_MAPPING = {
+        "ONE_TIME_CHARGE" => "purchase.created",
+        "REFUND" => "purchase.refunded"
+      }.freeze
+
       STATUS_MAPPING = {
         "subscription.created" => "active",
         "subscription.updated" => "active",
         "subscription.canceled" => "active",
-        "subscription.expired" => "expired"
+        "subscription.expired" => "expired",
+        "purchase.created" => "active",
+        "purchase.updated" => "active",
+        "purchase.refunded" => "expired"
       }.freeze
 
       private
 
       def normalized_type(notification)
+        if one_time_product?(notification.product_type)
+          return ONE_TIME_TYPE_MAPPING[notification.notification_type] || "purchase.updated"
+        end
+
         mapping = TYPE_MAPPING[notification.notification_type]
 
         if mapping.is_a?(Hash)

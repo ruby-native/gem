@@ -15,7 +15,7 @@ module RubyNative
         intent.update!(status: :completed, environment: transaction["environment"]&.downcase)
 
         event = Event.new(
-          type: "subscription.created",
+          type: one_time_product?(transaction["type"]) ? "purchase.created" : "subscription.created",
           status: "active",
           owner_token: intent.customer_id,
           product_id: transaction["productId"],

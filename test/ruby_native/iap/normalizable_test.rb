@@ -49,13 +49,35 @@ class RubyNative::IAP::NormalizableTest < Minitest::Test
     end
   end
 
+  def test_a_one_time_charge_maps_to_purchase_created
+    assert_equal "purchase.created", normalized_type(notification("ONE_TIME_CHARGE", product_type: "Non-Consumable"))
+  end
+
+  def test_a_one_time_refund_maps_to_purchase_refunded
+    assert_equal "purchase.refunded", normalized_type(notification("REFUND", product_type: "Non-Consumable"))
+  end
+
+  def test_other_one_time_notifications_map_to_purchase_updated
+    assert_equal "purchase.updated", normalized_type(notification("REFUND_REVERSED", product_type: "Non-Consumable"))
+  end
+
+  def test_a_notification_without_a_product_type_stays_a_subscription
+    assert_equal "subscription.expired", normalized_type(notification("REFUND", product_type: nil))
+  end
+
+  def test_status_mapping_for_one_time_purchases
+    assert_equal "active", STATUS_MAPPING["purchase.created"]
+    assert_equal "active", STATUS_MAPPING["purchase.updated"]
+    assert_equal "expired", STATUS_MAPPING["purchase.refunded"]
+  end
+
   def test_status_mapping_for_expired
     assert_equal "expired", STATUS_MAPPING["subscription.expired"]
   end
 
   private
 
-  def notification(type, subtype = nil)
+  def notification(type, subtype = nil, product_type: "Auto-Renewable Subscription")
     RubyNative::IAP::Decodable::Notification.new(
       notification_type: type,
       subtype: subtype,
@@ -69,6 +91,7 @@ class RubyNative::IAP::NormalizableTest < Minitest::Test
       purchase_date: Time.current,
       expires_date: 1.year.from_now,
       offer_type: nil,
+      product_type: product_type,
       environment: "sandbox"
     )
   end
