@@ -13,6 +13,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - **Purchase buttons and prices now work on paywalls reached by an Inertia visit or rendered later by React or Vue.** Before, they only worked after a full page load or a Turbo visit. Needs a new build.
+- **PDFs, calendar invites, and other file links now open on Android, including files behind sign-in or stored on S3.** Tapping one did nothing or showed an error before. Needs a new build.
+- **Links that redirect to a file or page on another site no longer show an error screen.** A download route that redirects to S3, or a link to a partner site, failed in apps using Turbo. Normal Mode on both platforms, and Advanced Mode on Android. Needs a new build.
+- **`window.open` links now open on Android in Advanced Mode.** They did nothing before. Needs a new build.
+- **The loading bar no longer gets stuck at the top of the screen after opening a file.** Both platforms. Needs a new build.
+- **Links to other websites now open in an in-app browser on iOS.** Before, the site replaced your app with no way back, including when a link in your app redirected there. Normal Mode. Needs a new build.
 
 ## [0.21.1] - 2026-11-19
 
