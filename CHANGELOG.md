@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **The tab bar now animates in and out when a page shows or hides it, and the screen no longer goes blank the first time it appears.** Before, it snapped into place, and on iOS the page reloaded blank for a moment right after signing in. Advanced Mode on both platforms. Needs a new build.
 - **Purchase buttons and prices now work on paywalls reached by an Inertia visit or rendered later by React or Vue.** Before, they only worked after a full page load or a Turbo visit. Needs a new build.
 - **PDFs, calendar invites, and other file links now open on Android, including files behind sign-in or stored on S3.** Tapping one did nothing or showed an error before. Needs a new build.
 - **Links that redirect to a file or page on another site no longer show an error screen.** A download route that redirects to S3, or a link to a partner site, failed in apps using Turbo. Normal Mode on both platforms, and Advanced Mode on Android. Needs a new build.
