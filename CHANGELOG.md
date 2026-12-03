@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+
+- **A config can name the site it belongs to with `app.url`, so the config can live somewhere other than your site.** The app loads its config from the URL it was built with and opens the site at `app.url` when one is set. Optional, and configs without it work as before. iOS. Needs a new build.
+- **Links to `rubynative.com/hosted/...` now open straight into the Ruby Native app,** from a tap in Mail or Messages or a scan with the Camera app. Demo app only.
+
 ## [0.21.2] - 2026-11-30
 
 ### Added
