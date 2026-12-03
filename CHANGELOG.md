@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **A config can name the site it belongs to with `app.url`, so the config can live somewhere other than your site.** The app loads its config from the URL it was built with and opens the site at `app.url` when one is set. Optional, and configs without it work as before. iOS. Needs a new build.
 - **A config can hand a sign-in start to the system sign-in sheet with `auth.handoffs`,** so Google sign-in works in sites built without Ruby Native, where Google refuses the in-app web view. The page the provider returns to forwards to the app, which loads the site's own return address with what the provider sent. Normal Mode on iOS. Needs a new build.
 - **A config can keep the tab bar on every page with `app.always_show_tabs: true`,** for sites that never render the tabs tag. A sign-out still resets the tabs. Normal Mode on iOS. Needs a new build.
+- **A config can send push tokens somewhere other than your site with `push.endpoint`, and ask for notifications without a page signal with `push.prompt`** (`launch`, or `page` with `push.prompt_path`). The token goes to the endpoint with the app's bundle ID and no cookies. Optional, and configs without it work as before. iOS. Needs a new build.
 
 ## [0.21.2] - 2026-11-30
 
