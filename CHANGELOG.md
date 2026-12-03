@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **A config can hand a sign-in start to the system sign-in sheet with `auth.handoffs`,** so Google sign-in works in sites built without Ruby Native, where Google refuses the in-app web view. The page the provider returns to forwards to the app, which loads the site's own return address with what the provider sent. Normal Mode on iOS. Needs a new build.
 - **A config can keep the tab bar on every page with `app.always_show_tabs: true`,** for sites that never render the tabs tag. A sign-out still resets the tabs. Normal Mode on iOS. Needs a new build.
 - **A config can send push tokens somewhere other than your site with `push.endpoint`, and ask for notifications without a page signal with `push.prompt`** (`launch`, or `page` with `push.prompt_path`). The token goes to the endpoint with the app's bundle ID and no cookies. Optional, and configs without it work as before. iOS. Needs a new build.
+- **A page can tell the app who's signed in with `window.HTMLNative.setUser(accessToken)`, and `null` on sign-out,** so a hosted `push.endpoint` can notify one person. The app sends the token with its push registration, again only when the user changes. iOS. Needs a new build.
 
 ## [0.21.2] - 2026-11-30
 
