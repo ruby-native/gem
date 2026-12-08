@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Fixed
+
+- **When your site's first page returns 404 or 410, the demo app shows an error with Retry and a way to switch servers instead of the site's not-found page.** iOS.
+
 ## [0.21.3] - 2026-12-08
 
 ### Added
