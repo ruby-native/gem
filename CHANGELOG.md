@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+
+- **`ruby_native status` says when a store has stopped accepting Ruby Native for your app,** with the fix: a revoked or demoted App Store Connect key, an Apple agreement waiting to be accepted, or a removed Google Play invitation. rubynative.com checks every day and emails you the day it finds one. The MCP `status` tool reports the same.
+
 ## [0.21.4] - 2026-12-08
 
 ### Fixed

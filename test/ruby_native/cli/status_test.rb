@@ -72,6 +72,18 @@ class StatusTest < Minitest::Test
     assert_match "Subscription: past due, builds paused", report
   end
 
+  def test_report_names_what_the_daily_store_check_found
+    refute_match(/Needs a person/, RubyNative::CLI::Status.report(status("store_health" => [])))
+
+    problem = { "id" => "apple_agreement", "platform" => "ios", "problem" => "Apple needs an agreement accepted before Trailhead can ship another build.",
+                "fix" => "The Account Holder accepts it.", "url" => "https://appstoreconnect.apple.com/business" }
+    report = RubyNative::CLI::Status.report(status("store_health" => [ problem ]))
+
+    assert_match "Needs a person: Apple needs an agreement accepted before Trailhead can ship another build.", report
+    assert_match "   The Account Holder accepts it.\n   https://appstoreconnect.apple.com/business", report
+    assert_operator report.index("Needs a person"), :<, report.index("iOS: before submitting")
+  end
+
   def test_report_survives_an_empty_answer
     assert_match "iOS: nothing is in the way of a build.", RubyNative::CLI::Status.report({})
   end

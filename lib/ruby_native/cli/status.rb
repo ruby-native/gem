@@ -115,6 +115,7 @@ module RubyNative
         lines << "iOS: #{track_summary(ios, store: "the App Store")}"
         lines << "Android: #{track_summary(android, store: "Google Play")}"
         lines << "Subscription: #{subscription_summary(subscription)}"
+        lines.concat(store_health_lines(status["store_health"]))
         lines << ""
         lines.concat(next_lines(ios, "iOS"))
         lines << ""
@@ -136,6 +137,15 @@ module RubyNative
         return "none" unless subscription["active"]
 
         subscription["plan"] ? "#{subscription["plan"]}, active" : "active"
+      end
+
+      # What the daily check on rubynative.com found: a store that stopped
+      # accepting Ruby Native for this app. Only a person can fix these, so
+      # they sit above the next steps, which would fail until they are fixed.
+      def self.store_health_lines(problems)
+        Array(problems).flat_map do |problem|
+          [ "", "Needs a person: #{problem["problem"]}", "   #{problem["fix"]}", "   #{problem["url"]}" ]
+        end
       end
 
       # One track at a time: the stores gate differently, and an app can be
