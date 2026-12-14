@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Changed
+
+- **The agent skill and the MCP `listing_push` tool now say how to write a listing that gets found,** so a drafted `config/ruby_native_listing.yml` puts the words people search for in the name, subtitle, and keywords.
+
 ## [0.21.5] - 2026-12-13
 
 ### Added

@@ -386,7 +386,10 @@ module RubyNative
                        "who App Review contacts, with first_name, last_name, email, and phone (quoted, a + and the " \
                        "country code: \"+1 503 555 0100\"). An ios: or android: block replaces name, subtitle, " \
                        "description, or whats_new for that store alone (Apple refuses a listing that mentions Android; Play's " \
-                       "subtitle, its short description, takes 80). Nothing reaches a store: a person publishes it. " \
+                       "subtitle, its short description, takes 80). App Store search reads the name, subtitle, and " \
+                       "keywords and not the description: put the phrase people search for in the name, write the " \
+                       "subtitle in the words people type instead of a slogan, and keep keywords to single words " \
+                       "that repeat nothing from the name or subtitle. Nothing reaches a store: a person publishes it. " \
                        "Reaches rubynative.com and needs `ruby_native login`.",
           inputSchema: {
             type: "object",

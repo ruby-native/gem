@@ -49,6 +49,16 @@ Take the first blocker on the track they are working. A blocker for the agent na
 
 The listing is the person's words. Write `config/ruby_native_listing.yml`, save it with `listing_push` (or `bundle exec ruby_native listing push`), and stop so they read the draft where the blocker's URL points. Publish with `bundle exec ruby_native listing publish` only after they say it reads right.
 
+Draft it the way App Store search reads it. The name, subtitle, and keywords are the fields search matches, and the description is not one of them, so write that for people who already found the page.
+
+- **Name.** The brand plus the phrase people would search for, when it fits in 30 characters. It carries the most weight.
+- **Subtitle.** What the app does, in the words people type. Not a slogan. It is the one line shown under the name in search results.
+- **Keywords.** Single words a customer would search for, singular, with no word already in the name or subtitle and no other brand's name. Apple combines them into phrases.
+- **Description.** The first three lines show before the More link. Lead with what the person does in the app.
+- **Google Play.** There is no keyword field, and Play does search the description, so an `android:` description works the main words in naturally.
+
+Use the characters each field allows. Tell the person the name, subtitle, and keywords only change with a new version through review, so they are worth a careful read now.
+
 Submission is two calls: the first returns a summary and a token; show the summary, get an explicit yes, then send with the token. A mistaken submission is taken back with `withdraw` (or `bundle exec ruby_native withdraw`). Release is the person's, on the Submit page at rubynative.com, and promoting to production on Google Play is theirs in Play Console.
 
 ## What only a person can do
