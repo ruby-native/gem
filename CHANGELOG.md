@@ -10,6 +10,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **`ruby_native status` says when a store has stopped accepting Ruby Native for your app,** with the fix: a revoked or demoted App Store Connect key, an Apple agreement waiting to be accepted, or a removed Google Play invitation. rubynative.com checks every day and emails you the day it finds one. The MCP `status` tool reports the same.
 
+### Changed
+
+- **iOS cloud builds now use Xcode 27 and the iOS 27 SDK.** Your next build picks it up, with nothing to change.
+
+### Fixed
+
+- **App Store screenshots no longer show your first tab in place of the first page you asked for.** Advanced Mode, iOS only.
+
 ## [0.21.4] - 2026-12-08
 
 ### Fixed
