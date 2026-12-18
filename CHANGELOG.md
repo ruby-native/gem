@@ -14,7 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Saving a modal with `refresh_or_redirect_to` now shows the flash on the page underneath.** That page used to load twice, and the flash was gone by the second load. Advanced Mode, Android only. Needs a new build.
 
-## [0.21.5] - 2026-12-13
+## [0.21.5] - 2026-12-18
 
 ### Added
 
