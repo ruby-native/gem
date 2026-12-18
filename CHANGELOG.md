@@ -13,7 +13,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - **Saving a modal with `refresh_or_redirect_to` now shows the flash on the page underneath.** That page used to load twice, and the flash was gone by the second load. Advanced Mode, Android only. Needs a new build.
-- **`recede_or_redirect_to` from a modal now lands on the page underneath instead of one screen further back.** Advanced Mode, Android only. Needs a new build.
 
 ## [0.21.5] - 2026-12-13
 
