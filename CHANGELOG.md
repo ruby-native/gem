@@ -10,6 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Advanced Mode now works with Inertia apps on React and Vue.** Links push native screens, the back button and swipe go back without reloading, and saving a form in a modal dismisses it. iOS and Android.
 
+### Fixed
+
+- **Saving a modal with `refresh_or_redirect_to` now shows the flash on the page underneath.** That page used to load twice, and the flash was gone by the second load. Advanced Mode, Android only. Needs a new build.
+- **`recede_or_redirect_to` from a modal now lands on the page underneath instead of one screen further back.** Advanced Mode, Android only. Needs a new build.
+
 ## [0.21.5] - 2026-12-13
 
 ### Added
